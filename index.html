@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>The Longest Second</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="按下发送，到第一个词出现。如果把这 0.8 秒放慢，会看到什么？Dzy 的中英双语互动 3D 短片《最长的一秒》。">
+<meta name="author" content="Dzy @j4kcdq">
+<link rel="license" href="licenses.txt">
+<link rel="canonical" href="https://the-longest-second.upliftingboar1.chatgpt.site/">
+
+<meta name="twitter:title" content="The Longest Second">
+<meta name="twitter:image" content="https://the-longest-second.upliftingboar1.chatgpt.site/share/summary-4b8377109082.png">
+<meta name="twitter:image:alt" content="ChatGPT · 黑色图标，白色背景">
+<meta name="twitter:description" content="一部关于 ChatGPT 的独立互动短片，由 Dzy 创作。">
+<meta name="twitter:site" content="@j4kcdq">
+<meta name="twitter:creator" content="@j4kcdq">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-longest-second.upliftingboar1.chatgpt.site/">
+<meta property="og:site_name" content="The Longest Second">
+<meta property="og:title" content="The Longest Second">
+<meta property="og:description" content="An independent interactive film about ChatGPT by Dzy.">
+<meta property="og:image" content="https://the-longest-second.upliftingboar1.chatgpt.site/share/summary-4b8377109082.png">
+<meta property="og:image:secure_url" content="https://the-longest-second.upliftingboar1.chatgpt.site/share/summary-4b8377109082.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="716">
+<meta property="og:image:height" content="716">
+<meta property="og:image:alt" content="ChatGPT symbol in black on white">
+<meta name="theme-color" content="#03060c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4YmNlZmYiLz48c3RvcCBvZmZzZXQ9Ii40NiIgc3RvcC1jb2xvcj0iI2ZmZWZkMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2OTQzZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzA5MGYyMCIgcng9IjE1Ii8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoNyAzMiAzMikiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIzLjEiPjxwYXRoIGQ9Ik0xNCA5aDM2QzUwIDI0IDM5IDI3IDMzIDMyQzM5IDM3IDUwIDQwIDUwIDU1SDE0QzE0IDQwIDI1IDM3IDMxIDMyQzI1IDI3IDE0IDI0IDE0IDlaIiBmaWxsPSJub25lIi8+PHBhdGggZmlsbD0iI2ZmZDc4ZiIgc3Ryb2tlPSJub25lIiBkPSJNMTkgMTVoMjZjLTEgNi0xMyAxNC0xMyAxNFMyMSAyMiAxOSAxNU0xOSA1MnExMy0xNyAyNiAwWiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMuOCIgZmlsbD0iI2ZmZWRkMCIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==">
+<link rel="stylesheet" href="assets/film-51c1b90d90ce.css">
+<script defer src="assets/three-004241c48ade.js"></script>
+<script defer src="assets/film-227b8ad46ff8.js"></script>
+</head>
+<body class="pre cover">
+<main id="film" aria-label="The Longest Second">
+<canvas id="screen" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<div id="world"></div>
+<header id="header">
+<div id="timebox">
+<div id="clockface"><i></i><b></b></div>
+<div><div class="digits"><span id="tick">0.000</span><span class="unit">s</span></div><div id="place">YOUR ROOM</div></div>
+</div>
+<nav>
+<button class="iconbtn" id="language" aria-label="Switch to English" hidden>EN</button>
+<button class="iconbtn" id="sound" aria-label="关闭声音" aria-pressed="true"><span id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+<button id="takeStill" class="iconbtn" aria-label="保存这一帧" hidden><svg viewBox="0 0 24 24"><path d="M4 6.5h3l1.7-2.7h6.6L17 6.5h3a2 2 0 012 2v9.4a2 2 0 01-2 2H4a2 2 0 01-2-2V8.5a2 2 0 012-2Z"/><circle cx="12" cy="13" r="4.2"/></svg></button>
+<button class="iconbtn" id="expand" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+</nav>
+</header>
+<section id="front">
+<div class="eyebrow"><i></i><span lang="zh-CN">最长的一秒</span><b></b><span lang="en">INTERACTIVE FILM</span></div>
+<h1>The Longest<br><em>Second</em></h1>
+<div id="tagline"><span lang="zh-CN">一个 AI 的回答，被放慢了。</span><span lang="en">An AI response, slowed down.</span></div>
+<div class="selectfilm" role="group" aria-labelledby="choicehead">
+<div id="choicehead"><span lang="zh-CN">选择语言</span><b></b><span lang="en">Choose language</span></div>
+<div class="openrow">
+<button id="start" class="start" lang="zh-CN" disabled aria-label="播放中文版"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2.3 7.5 3.1L21 11Q22.5 12 21 13L7.5 20.9Q6 21.7 6 20Z"/></svg>中文</button>
+<button id="startEn" class="start" lang="en" disabled aria-label="Play in English"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2.3 7.5 3.1L21 11Q22.5 12 21 13L7.5 20.9Q6 21.7 6 20Z"/></svg>English</button>
+</div></div>
+</section>
+<a id="author" href="https://x.com/j4kcdq" aria-label="在 X 上查看 Dzy @j4kcdq · Visit Dzy on X" target="_blank" rel="noopener noreferrer" lang="en">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M18.9 2h3.3l-7.34 8.43L23.5 22h-6.76l-5.29-6.92L5.43 22H2.1l7.8-8.99L1.6 2h6.95l4.78 6.36zM17.87 20h1.82L7.56 3.86H5.59z" fill-rule="evenodd"/></svg>
+<em>Dzy</em> <span>@j4kcdq</span>
+<svg class="exit" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5.8 5H15v9.2"/></svg></a>
+<div id="signature" lang="en" aria-hidden="true"><em>Dzy</em> <span>@j4kcdq</span></div>
+<div id="headphones"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h2q2 0 2 2v4q0 2-2 2H4q-1 0-1-2zm18 0h-2q-2 0-2 2v4q0 2 2 2h1q1 0 1-2z"/></svg><span id="headhint"><span lang="zh-CN">建议佩戴耳机</span><span lang="en">Headphones recommended</span></span><i></i><span class="duration">02:06</span></div>
+<div id="captions" aria-hidden="true"><div id="line"></div><div id="sub"></div></div>
+<div id="temp" class="extra"><label for="heat" id="heatname">温度</label><input id="heat" type="range" value="1" min="0.25" max="3" step=".01"><output for="heat" id="heatvalue">1.00</output></div>
+<button id="read" class="extra smallbtn">阅读完整回答</button>
+<div id="meter"></div>
+<button id="recenter" hidden class="iconbtn" aria-label="回到中心"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.75" fill="currentColor" stroke="none"/></svg></button>
+<div id="peek"><i id="peekclock"></i><span id="peekname"></span></div>
+<div id="end"><button id="again" class="smallbtn"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10a8.5 8.5 0 1 1 .7 6"/></svg><span id="replaylabel">再看一次</span></button></div>
+<div id="controls">
+<button id="play" class="iconbtn" aria-label="暂停"><svg id="pp" viewBox="0 0 24 24"></svg></button>
+<div id="track"><div id="segments"></div><input aria-label="影片进度" type="range" id="seek" min="0" max="126" value="0" step="0.01"><div id="thumb"></div></div>
+<button id="chapters" aria-label="选择章节"><span id="num">01</span><span class="slash">/</span>14<svg viewBox="0 0 24 24"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg></button>
+<button id="next" class="iconbtn" aria-label="下一幕"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+</div>
+<div id="spoken" class="sr" aria-live="polite" aria-atomic="true"></div><dialog id="panel" aria-labelledby="paneltitle">
+<div class="panelhead"><h2 id="paneltitle"></h2><button id="closepanel" class="iconbtn" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="contents"></div>
+</dialog>
+<dialog id="photobox" aria-labelledby="stillTitle">
+ <div class="proof"><h2 id="stillTitle"></h2><img id="still" alt=""><div id="stillSize" role="status"></div>
+ <div class="printButtons"><button id="returnFilm"></button><button id="includeCaption" aria-pressed="false"></button><a id="saveImage" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="saveLabel"></span></a></div>
+ <div id="saveHint"></div></div>
+</dialog>
+<div id="loader"><div class="burst"></div><strong id="loadtitle">The Longest <em>Second</em></strong><div class="loadtrack"><div id="loading"></div></div><div id="status" role="status">正在准备影片　·　Preparing the film</div></div>
+</main>
+
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6be22478dd16c54',t:'MTc5NzU5NjU1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6be22478dd16c54',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
